@@ -1,8 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://p6qfi7fndh6i"]
+[gd_scene load_steps=22 format=3 uid="uid://p6qfi7fndh6i"]
 
 [ext_resource type="Script" uid="uid://wckmxf0et1fw" path="res://scenes/main_menu.gd" id="1_12vek"]
 [ext_resource type="Texture2D" uid="uid://c15k60kwyg3j1" path="res://scenes/main back ground-01.png" id="1_xsilq"]
 [ext_resource type="FontFile" uid="uid://b5ga1bs51q0ms" path="res://scenes/Milkyway DEMO.ttf" id="2_12vek"]
+[ext_resource type="Script" uid="uid://durxgdwtw80lv" path="res://scenes/backcontrol.gd" id="4_km7eu"]
+[ext_resource type="AudioStream" uid="uid://b0p12h18svvoj" path="res://scenes/Paths.mp3" id="4_vsw8r"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vsw8r"]
 texture = ExtResource("1_xsilq")
@@ -29,7 +31,7 @@ shadow_size = 6
 shadow_offset = Vector2(0, 3.5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12vek"]
-bg_color = Color(0.7019608, 0.57254905, 0.23921569, 1)
+bg_color = Color(1, 0.9607843, 0.6666667, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
@@ -61,7 +63,7 @@ shadow_size = 6
 shadow_offset = Vector2(0, 3.5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy07q"]
-bg_color = Color(0.7019608, 0.57254905, 0.23921569, 1)
+bg_color = Color(1, 0.9607843, 0.6666667, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
@@ -81,7 +83,7 @@ shadow_size = 6
 shadow_offset = Vector2(0, 3.5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km7eu"]
-bg_color = Color(0.7019608, 0.57254905, 0.23921569, 1)
+bg_color = Color(1, 0.9607843, 0.6666667, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
@@ -89,6 +91,47 @@ corner_radius_bottom_left = 18
 shadow_color = Color(0, 0, 0, 0.5294118)
 shadow_size = 6
 shadow_offset = Vector2(0, 3.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4w47j"]
+bg_color = Color(0, 0, 0, 0.5176471)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fak3k"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.34509805)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gb4fi"]
+bg_color = Color(0.427493, 0.42749307, 0.42749307, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.34509805)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tjatm"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_12vek"]
+color = Color(1, 1, 1, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 8
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_vsw8r"]
+color = Color(0.7019608, 0.57254905, 0.23921569, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 8
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -108,7 +151,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_vsw8r")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="mainbuttons" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -123,7 +166,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 11
 
-[node name="Button3" type="Button" parent="VBoxContainer"]
+[node name="Button3" type="Button" parent="mainbuttons"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -136,7 +179,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_12vek")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_xsilq")
 text = "start game"
 
-[node name="Button" type="Button" parent="VBoxContainer"]
+[node name="Button" type="Button" parent="mainbuttons"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -149,7 +192,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_oy07q")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_xsilq")
 text = "options"
 
-[node name="Button2" type="Button" parent="VBoxContainer"]
+[node name="Button2" type="Button" parent="mainbuttons"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -185,6 +228,77 @@ text = "capture the moon"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="VBoxContainer/Button3" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_exit_pressed"]
+[node name="options" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -223.5
+offset_top = -65.0
+offset_right = 223.5
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4w47j")
+
+[node name="Label" type="Label" parent="options"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 27
+text = "Options"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="options"]
+layout_mode = 0
+offset_left = 130.5
+offset_top = 206.0
+offset_right = 325.5
+offset_bottom = 265.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_fak3k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gb4fi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fak3k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tjatm")
+text = "Back "
+
+[node name="backcontrol" type="HSlider" parent="options"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.0
+offset_top = -99.5
+offset_right = 94.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_12vek")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_vsw8r")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_vsw8r")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("4_km7eu")
+audio_bus_name = "background"
+
+[node name="Paths" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_vsw8r")
+autoplay = true
+bus = &"background"
+
+[connection signal="pressed" from="mainbuttons/Button3" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="mainbuttons/Button" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="mainbuttons/Button2" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="options/Button" to="." method="_on_back_pressed"]
+[connection signal="value_changed" from="options/backcontrol" to="options/backcontrol" method="_on_value_changed"]
